@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Birthday Surprise for Chethu 🤍</title>
+    <style>
+        body {
+            background: radial-gradient(circle, #e0f2ff 0%, #b3d9ff 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            overflow-x: hidden;
+        }
+
+        #birthday-card {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 40px;
+            box-shadow: 0 15px 35px rgba(135, 206, 235, 0.4);
+            max-width: 900px;
+            width: 90%;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border: 8px solid #fdfdff;
+            position: relative;
+        }
+
+        /* ANIMATIONS */
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* SLIDE SYSTEM */
+        .slide { display: none; animation: popIn 0.8s ease-out; }
+        .active { display: block; }
+
+        /* CANDLE */
+        #candle { font-size: 100px; cursor: pointer; animation: float 2s infinite ease-in-out; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+        /* LETTER BOX */
+        .message-box {
+            background: #f0f7ff;
+            padding: 30px;
+            border-radius: 30px;
+            border: 2px dashed #ffb6c1;
+            text-align: left;
+            line-height: 1.8;
+            color: #444;
+            font-size: 1.15rem;
+            white-space: pre-wrap;
+            margin-bottom: 25px;
+        }
+
+        /* GALLERY SLIDE */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 30px;
+            border: 6px solid #fff;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+
+        .reveal-img { opacity: 1 !important; transform: translateY(0) !important; }
+
+        /* BUTTONS */
+        .btn {
+            background: #85c1e9;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+        .btn:hover { background: #5dade2; transform: scale(1.05); }
+
+        h1 { color: #5dade2; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+<div id="birthday-card">
+    
+    <div id="slide-candle" class="slide active">
+        <div id="candle">✨🕯️✨</div>
+        <h2 style="color: #5dade2;">Make a wish, then blow!</h2>
+        <button class="btn" onclick="startMic()">Enable Mic & Blow 🌬️</button>
+        <p id="mic-status" style="color: #a9cce3; font-style: italic; margin-top: 10px;">Tap to start the magic...</p>
+    </div>
+
+    <div id="slide-envelope" class="slide">
+        <div style="font-size: 90px; cursor:pointer;" onclick="showSlide('slide-note')">💌</div>
+        <p style="color: #5dade2; font-weight: bold; font-size: 1.3rem;">A message for you... <br> Tap to open</p>
+    </div>
+
+    <div id="slide-note" class="slide">
+        <h1>Happy Birthday! 🥳</h1>
+        <div class="message-box">
+Happyy Birthdayyy Chethuu🥳......U have been veryy best thing in my life recently🫶🏻... I have never experienced this side of mine with anyone nor even I'll do in future I guess 😊..No matter what I'll always be ready to lose in u and win for u 🙃....Stop sleeping so much on my lap nd you've got one more year to cherish ur life and live it✨️...otherwise I would murder u😉.... be a good advisor and a lulu babyy as ur noww🙈.. Happyy birthday Darling😘....I loveeee uu as much as u love ur nails😂..even if it breaks obviously it would grow again again👵🏻 nd until forever🧿 I'll be there for u🤍🦢</div>
+        <button class="btn" onclick="showPhotoSlide()">Next: Our Memories 📸</button>
+    </div>
+
+    <div id="slide-photos" class="slide">
+        <h1 style="margin-bottom: 25px;">Until Forever 🤍🦢</h1>
+        <div class="gallery">
+            <img src="https://lh3.googleusercontent.com/d/1R5q0vo0p6ncf_RIc8GL2B9sVKc0uoN6L" alt="P1">
+            <img src="https://lh3.googleusercontent.com/d/19HupzupkoW_dIkovH0PGOH1P7DsA4OY4" alt="P2">
+            <img src="https://lh3.googleusercontent.com/d/1AgH9aUNeCrTfDZ7sN8N2HksV0w8g4i-Z" alt="P3">
+            <img src="https://lh3.googleusercontent.com/d/1vQAdn3QQ12a4XfGltNsgofkXyK_8idZR" alt="P4">
+            <img src="https://lh3.googleusercontent.com/d/1fDsD7uglmJvfEwffONn2SKUfeESjDciR" alt="P5">
+            <img src="https://lh3.googleusercontent.com/d/1RIxNktukUyXqdXrN6WKh9GH_k9lVzLeR" alt="P6">
+        </div>
+        <p style="margin-top: 30px; color: #5dade2; font-weight: bold;">Happy 17th Birthday, Lulu Baby! ✨</p>
+    </div>
+
+</div>
+
+<script>
+    // NAVIGATION LOGIC
+    function showSlide(slideId) {
+        document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+        document.getElementById(slideId).classList.add('active');
+    }
+
+    // MIC LOGIC
+    async function startMic() {
+        document.getElementById('mic-status').innerText = "Okay, now blow! 🌬️";
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            const audioContext = new AudioContext();
+            const analyser = audioContext.createAnalyser();
+            const microphone = audioContext.createMediaStreamSource(stream);
+            microphone.connect(analyser);
+            analyser.fftSize = 256;
+            const dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+            function listen() {
+                analyser.getByteFrequencyData(dataArray);
+                let vol = dataArray.reduce((a, b) => a + b) / dataArray.length;
+                if (vol > 40) {
+                    document.getElementById('candle').innerHTML = "✨💨✨";
+                    setTimeout(() => {
+                        stream.getTracks().forEach(t => t.stop());
+                        showSlide('slide-envelope');
+                    }, 800);
+                    return;
+                }
+                requestAnimationFrame(listen);
+            }
+            listen();
+        } catch (e) { alert("Magic needs mic access! ✨"); }
+    }
+
+    // PHOTO REVEAL LOGIC
+    function showPhotoSlide() {
+        showSlide('slide-photos');
+        const imgs = document.querySelectorAll('.gallery img');
+        imgs.forEach((img, i) => {
+            setTimeout(() => img.classList.add('reveal-img'), i * 400);
+        });
+    }
+</script>
+
+</body>
+</html>
